@@ -1,0 +1,23 @@
+
+version: '3.8'
+services:
+  db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: localconnect
+    ports:
+      - "5432:5432"
+
+  backend:
+    build: .
+    command: npm run dev
+    ports:
+      - "4000:4000"
+    environment:
+      - DATABASE_URL=postgresql://postgres:postgres@db:5432/localconnect
+      - JWT_SECRET=mysecret
+      - AI_API_KEY=your_openai_key_here
+    depends_on:
+      - db
